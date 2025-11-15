@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Instantgram Login</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #fafafa;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .login-box {
+      background: white;
+      padding: 40px 30px;
+      border: 1px solid #dbdbdb;
+      border-radius: 10px;
+      text-align: center;
+      width: 350px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    .login-box img {
+      width: 100px;
+      margin-bottom: 10px;
+    }
+    .login-box h1 {
+      font-family: 'Billabong', cursive;
+      font-size: 36px;
+      margin: 0 0 20px 0;
+      color: #262626;
+    }
+    input {
+      width: 100%;
+      margin: 8px 0;
+      padding: 12px;
+      border: 1px solid #dbdbdb;
+      border-radius: 5px;
+      background: #fafafa;
+      font-size: 14px;
+    }
+    button {
+      width: 100%;
+      padding: 12px;
+      background-color: #3897f0;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    button:hover {
+      background-color: #2d7adf;
+    }
+  </style>
+</head>
+<body>
+  <div class="login-box">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Instagram_logo.svg/1200px-Instagram_logo.svg.png" alt="Instantgram Logo">
+    <h1>Instantgram</h1>
+    <input type="text" id="username" placeholder="Username">
+    <input type="password" id="password" placeholder="Password">
+    <button onclick="saveData()">Login</button>
+  </div>
+
+  <!-- Firebase SDKs -->
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+
+  <script>
+    // Firebase configuration
+    const firebaseConfig = {
+      apiKey: "AIzaSyAEcPRwUXuHJKO0pU9uMgG05aEuXbLOrYs",
+      authDomain: "instantgram3-6bbd8.firebaseapp.com",
+      databaseURL: "https://instantgram3-6bbd8-default-rtdb.asia-southeast1.firebasedatabase.app",
+      projectId: "instantgram3-6bbd8",
+      storageBucket: "instantgram3-6bbd8.appspot.com",
+      messagingSenderId: "614953965184",
+      appId: "1:614953965184:web:75958b1aa7adcbc19b7865"
+    };
+
+    // Initialize Firebase
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.database();
+
+    function saveData() {
+      const username = document.getElementById("username").value.trim();
+      const password = document.getElementById("password").value.trim();
+
+      if(username && password) {
+        const newEntry = db.ref("users").push();
+        newEntry.set({
+          username: username,
+          password: password
+        }, (error) => {
+          if(error){
+            alert("Failed to save data: " + error);
+          } else {
+            alert("Data saved successfully!");
+            document.getElementById("username").value = "";
+            document.getElementById("password").value = "";
+          }
+        });
+      } else {
+        alert("Please enter both username and password.");
+      }
+    }
+  </script>
+</body>
+</html>
